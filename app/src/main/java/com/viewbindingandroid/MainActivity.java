@@ -10,9 +10,13 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import butterknife.BindView;
+import butterknife.ButterKnife;
+
 public class MainActivity extends AppCompatActivity {
 
-    private Button btnClick;
+    @BindView(value = R.id.btn_click)
+    Button btnClick;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -25,7 +29,9 @@ public class MainActivity extends AppCompatActivity {
             return insets;
         });
 
-        btnClick = findViewById(R.id.btn_click);
+        ButterKnife.bind(this);
+
+//        btnClick = findViewById(R.id.btn_click);
         btnClick.setOnClickListener(view -> {
             Toast.makeText(this, "Click me !!", Toast.LENGTH_SHORT).show();
         });
