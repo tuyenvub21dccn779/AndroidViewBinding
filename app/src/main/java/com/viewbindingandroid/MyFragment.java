@@ -1,5 +1,6 @@
 package com.viewbindingandroid;
 
+import android.graphics.Color;
 import android.os.Bundle;
 
 import androidx.fragment.app.Fragment;
@@ -29,6 +30,8 @@ public class MyFragment extends Fragment {
         mFragmentBinding.tvName.setText("TinCoder Android Java");
 
         mView = mFragmentBinding.getRoot();
+
+        mFragmentBinding.toolbar.layoutToolbar.setBackgroundColor(Color.YELLOW);
 
         RecyclerView rcvUser = mFragmentBinding.rcvUser;
         LinearLayoutManager linearLayoutManager = new LinearLayoutManager(mView.getContext());
